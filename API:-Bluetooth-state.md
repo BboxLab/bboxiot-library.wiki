@@ -1,6 +1,6 @@
 ## API : Bluetooth State
 
-This API is used to set/get bluetooth On/Off direcly from BboxIoT service
+These API are used to set/get bluetooth On/Off direcly from BboxIoT service
 
 
 ### Retrieve Bluetooth state
@@ -108,4 +108,66 @@ You will notice that we use `EventBuilder` class to build registration JSON even
 
 Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will give you an interface you can cast to whichever Event you are interested in.
 
+
+### JSON Event details
+
+* topic used is 5 (TOPIC_BLUETOOTH_STATE)
+
+#### Incoming Bluetooth state event
+
+```
+{
+	"topic": 5,
+	"type": 4,
+	"event_id": "8qnsq63u90uao2x5u8r5",
+	"data": {
+		"value": true
+	}
+}
+```
+
+* event details
+
+| key        |   value type   |       description           |
+|------------|-----------|--------------------|
+| topic      |  int  | event topic set to  5 (TOPIC_BLUETOOTH_STATE)   |
+| type       |   int     | event type set to  4 (EVENT_INCOMING)   |
+| event_id   |    string   | event unique identifier    |
+| data       |    object   | request data   |
+
+* event data details
+
+| key        |  value type    |    description         |
+|------------|-----------|---------------------|
+| value      |   bool | bluetooth state value  |
+
+### Bluetooth state registration event
+
+```
+{
+	"topic": 5,
+	"type": 3,
+	"event_id": "eqrx91rzikifv6zucool",
+	"data": {
+		"data": [4]
+	}
+}
+```
+
+* event details
+
+| key        |   value type   |       description           |
+|------------|-----------|--------------------|
+| topic      |  int  | event topic set to  5 (TOPIC_BLUETOOTH_STATE)   |
+| type       |   int     | event type set to  3 (EVENT_REGISTRATION)   |
+| event_id   |    string   | event unique identifier   |
+| data       |    object   | request data   |
+
+* event data details
+
+| key        |  value type    |    description         |
+|------------|-----------|---------------------|
+| data       |   array of int | an array of `EventRegistration` enum value  |
+
+<i>`EventRegistration` value is 4 for REGISTRATION_BLUETOOTH_STATE</i>
 
