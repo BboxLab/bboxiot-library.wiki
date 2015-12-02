@@ -7,12 +7,19 @@ Be free to add any new pages or any improvements on existing pages.
 ## Summary
 
 * Functionnal description
+
 * Getting started : Bindings
-* API: Bluetooth state
-* API: Scanning
+
+* [[API: Bluetooth state]]
+
+* [[API: Scanning]]
+
 * API: Association & Connection
+
 * API: Device control
+
 * API: Bluetooth workflow
+
 * Community FAQ 
 
 ## Requirements

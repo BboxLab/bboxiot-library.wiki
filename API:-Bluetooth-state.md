@@ -1,11 +1,11 @@
 ## API : Bluetooth State
 
-These API are used to set/get bluetooth On/Off direcly from BboxIoT service
+These API are used to set and retrieve bluetooth state direcly from BboxIoT service
 
 
 ### Retrieve Bluetooth state
 
-Use `getBluetoothState()` method if Bluetooth manager :
+Use `getBluetoothState()` method of Bluetooth manager :
 
 ```
 IBboxIotService service = .... ;
@@ -45,12 +45,12 @@ For instance, `false` is returned if you are trying to set the same bluetooth st
 
 ### Bluetooth state event
 
-If you want to catch incoming Bluetooth state event, you have to register to Bluetooth state event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
+If you want to catch incoming Bluetooth state change, you have to register to Bluetooth state event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
 Arguments are : 
 
 * `String request` 
 
-This is JSON string request featuring a set of `EventRegistration` element. `EventRegistration` is an enum which contains all registration types a client can registrate to.<br/>
+This is JSON string request featuring a set of `EventRegistration` element. `EventRegistration` is an enum which contains all registration types, a client can registrate to.<br/>
 
 
 * `IBluetoothEventListener listener` 
@@ -88,13 +88,9 @@ bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEvent
 				BluetoothStateEvent btEvent = (BluetoothStateEvent) genericEvent;
 
 				if (btEvent.getBluetoothState()) {
-
 					// bluetooth state has been set to ON
-
 				} else {
-
 					// bluetooth state has been set to OFF
-
 				}
 			}
 		}
@@ -115,17 +111,6 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 
 #### Incoming Bluetooth state event
 
-```
-{
-	"topic": 5,
-	"type": 4,
-	"event_id": "8qnsq63u90uao2x5u8r5",
-	"data": {
-		"value": true
-	}
-}
-```
-
 * event details
 
 | key        |   value type   |       description           |
@@ -141,18 +126,20 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 |------------|-----------|---------------------|
 | value      |   bool | bluetooth state value  |
 
-### Bluetooth state registration event
+* example
 
 ```
 {
 	"topic": 5,
-	"type": 3,
-	"event_id": "eqrx91rzikifv6zucool",
+	"type": 4,
+	"event_id": "8qnsq63u90uao2x5u8r5",
 	"data": {
-		"data": [4]
+		"value": true
 	}
 }
 ```
+
+### Bluetooth state registration event
 
 * event details
 
@@ -168,6 +155,19 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 | key        |  value type    |    description         |
 |------------|-----------|---------------------|
 | data       |   array of int | an array of `EventRegistration` enum value  |
+
+* example
+
+```
+{
+	"topic": 5,
+	"type": 3,
+	"event_id": "eqrx91rzikifv6zucool",
+	"data": {
+		"data": [4]
+	}
+}
+```
 
 <i>`EventRegistration` value is 4 for REGISTRATION_BLUETOOTH_STATE</i>
 
