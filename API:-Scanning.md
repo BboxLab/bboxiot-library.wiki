@@ -81,8 +81,8 @@ Scan is infinite (scan will continue until `ScanningAction.SCANNING_ACTION_STOP`
 * Json input parameters
 
 | key        | value type    |    value / description         |
-|--------------|---------------------|-----------------------|
-| action       | int         |     ScanningAction.SCANNING_ACTION_START enum value  |
+|------------|---------------------|-----------------------|
+| action     | int         |     ScanningAction.SCANNING_ACTION_START enum value  |
 | type     | int         |     ScanningType.SCANNING_TYPE_PERMANENT  enum value |
 
 * Code example
@@ -134,12 +134,11 @@ else {
 
 The scanning list featuring all BboxIoT supported device found on Bluetooth network.
 
-Retrieve scanning list with `String getScanningList()` API giving a json string, you can parse with `IotEvent.parseScanningList(String request)` class :
+Retrieve scanning list with `String getScanningList()` API giving a json string, you can parse with `Map<String, BluetoothSmartDevice> IotEvent.parseScanningList(String request)` class :
 
 ```
-IScanListItemEvent event = IotEvent.parseScanningList(bboxIotService.getBluetoothManager().getScanningList());
+IScanListItemEvent scanningList = IotEvent.parseScanningList(bboxIotService.getBluetoothManager().getScanningList());
 
-Map<String, BluetoothSmartDevice> scanningList = event.getList();
 ```
 
 `Map<String, BluetoothSmartDevice>` features bluetooth device uid in key and `BluetoothSmartDevice` for the value
