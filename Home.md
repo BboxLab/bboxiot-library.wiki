@@ -14,7 +14,7 @@ Be free to add any new pages or any improvements on existing pages.
 
 * [[API: Scanning]]
 
-* API: Association & Connection
+* [[API: Association & Connection]]
 
 * API: Device control
 
