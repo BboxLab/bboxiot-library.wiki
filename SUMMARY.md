@@ -3,6 +3,6 @@
 This is the summary of my book.
 
 * [Home](README.md)
-* [API : Scanning](scanning.md)
-* [API : Association & Connection](connection.md)
-* [API : Bluetooth state](btstate.md)
+* [API : Scanning](Scanning.md)
+* [API : Association & Connection](Connection.md)
+* [API : Bluetooth state](Bluetooth-State.md)
