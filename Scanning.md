@@ -2,7 +2,7 @@
 
 These API are used to control BLE scanning :
 
-* start a new scan with several input paramerers such as scan type / scan duration ....
+* start a new scan with several input parameters such as scan type / scan duration ....
 * stop a scan
 * retrieving devices that have been found on network (scanning list)
 * clearing this scanning list
@@ -122,7 +122,7 @@ boolean status = bboxIotService.getBluetoothManager().setScanStatus(request);
 
 <div></div>
 
-## Get scan status
+## Get scan state
 
 Retrieve scan status with `boolean isScanning()` API : 
 
@@ -143,8 +143,9 @@ The scanning list featuring all BboxIoT supported device found on Bluetooth netw
 Retrieve scanning list with `String getScanningList()` API giving a json string, you can parse with `Map<String, BluetoothSmartDevice> IotEvent.parseScanningList(String request)` class :
 
 ```
-IScanListItemEvent scanningList = IotEvent.parseScanningList(bboxIotService.getBluetoothManager().getScanningList());
+String request = bboxIotService.getBluetoothManager().getScanningList();
 
+Map<String, BluetoothSmartDevice> scanningList = IotEvent.parseScanningList(request);
 ```
 
 `Map<String, BluetoothSmartDevice>` features bluetooth device uid in key and `BluetoothSmartDevice` for the value
@@ -162,7 +163,7 @@ bboxIotService.getBluetoothManager().clearScanningList();
 
 ## Bluetooth scan event
 
-If you want to catch incoming Bluetooth scan status change and new discovered ddevice, you have to register to Bluetooth scan event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
+If you want to catch incoming Bluetooth scan status change and new discovered device, you have to register to Bluetooth scan event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
 Arguments are : 
 
 * `String request` 

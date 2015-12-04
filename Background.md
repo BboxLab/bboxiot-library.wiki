@@ -26,7 +26,7 @@ To be able to receive events, client must register to association listeners (cf 
 
 ### Connection
 
-You can only connect to devices you have already associated before (device in association list). The connection is like the association bu without the call to store the device in local database : 
+You can only connect to devices you have already associated before (device in association list). The connection is like the association but without the call to store the device in local database : 
 
 ![connection](img/connection.png)
 
@@ -38,12 +38,12 @@ Association list is composed of `BluetoothConnection` object. When client regist
 
 ![BtConnection](img/BtConnection.png)
 
-### SmartType / SmartProperties
+### SmartFunction / SmartProperties
 
-Each device has one or more functionnalities featured by object called `SmartType`. One `SmartType` functionnality can have one or many properties featured by `SmartProperty` objects.
+Each device has one or more functionnalities featured by object called `SmartFunction`. One `SmartFunction` functionnality can have one or many properties featured by `SmartProperty` objects.
 
 ### Manage device
 
-  * To send a value to a specific property, use [Push](#Push) api.
-  * To retrieve a value from a specific property, use [Pull](#Pull) api.
-  * To be notified of property value change for a specific property, use [Monitor](#Monitor) api.
+  * To send a value to a specific property, use Push api.
+  * To retrieve a value from a specific property, use Pull api.
+  * To be notified of property value change for a specific property, use Monitor api.

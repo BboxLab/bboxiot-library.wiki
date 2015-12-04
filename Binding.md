@@ -5,10 +5,17 @@ To use BboxIoT API, you have to bind to BboxIoT service.
 Create a binding to component with package name `fr.bouyguestelecom.tv.bboxiot.main` and service `fr.bouyguestelecom.tv.bboxiot.main.IotService`: 
 
 ```
+import fr.bouyguestelecom.tv.bboxiot.IBboxIotService;
+
+...........
+
+IBboxIotService iotService;
+
+...........
+
 //create intent
 Intent intent = new Intent();
-intent.setComponent(new ComponentName("fr.bouyguestelecom.tv.bboxiot.main", 
-	"fr.bouyguestelecom.tv.bboxiot.main.IotService"));
+intent.setComponent(ComponentName.unflattenFromString("fr.bouyguestelecom.tv.bboxiot.main/.IotService"));
 
 ServiceConnection mServiceConnection = new ServiceConnection() {
 

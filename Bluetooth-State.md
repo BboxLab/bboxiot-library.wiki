@@ -40,7 +40,7 @@ if (status) {
 
 ```
 
-This method return a boolean value set to `true` if request has been set succssfully or `false` if request failed.
+This method return a boolean value set to `true` if request has been set successfully or `false` if request failed.
 For instance, `false` is returned if you are trying to set the same bluetooth state as the current state.
 
 <div></div>

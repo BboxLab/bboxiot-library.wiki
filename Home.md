@@ -28,7 +28,7 @@ This library is only working with BboxIoT service running, thus you need a Miami
 
 ![Bbox Miami](https://raw.githubusercontent.com/wiki/BboxLab/bboxiot-library/img/bbox-miami.jpg)
 
-You can check BboxIoT service is running with : <br/>`adb shell ps | fr.bouyguestelecom.tv.bboxiot.main`<br/>
+You can check if BboxIoT service is running with : <br/>`adb shell ps | grep "fr.bouyguestelecom.tv.bboxiot.main"`<br/>
 If nothing come up, please consult Community FAQ Wiki part. 
 
 ## License

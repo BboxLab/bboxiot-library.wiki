@@ -23,7 +23,7 @@
         "pageNumbers": true,
         "toc": true,
         "headerTemplate": null,
-        "footerTemplate": "_PAGENUM_ - _AUTHOR_ - MIT Copyright (c) 2015 InnovationLab BboxLab",
+        "footerTemplate": "_PAGENUM_ - _AUTHOR_ - MIT Copyright (c) 2015 InnovationLab BboxLab | Version 0.7",
         "fontFamily": "sans",
         "paperSize": "a4",
          "margin": {

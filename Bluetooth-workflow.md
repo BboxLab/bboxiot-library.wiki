@@ -17,6 +17,8 @@ Bluetooth workflow state helps to maintain a stable interaction with Bluetooth A
 int state = iotService.getBluetoothFlowState();
 ```
 
+<div></div>
+
 Possible states : 
 
 | name                                                                | value              | description       |
@@ -53,6 +55,8 @@ Possible states :
 | STATE_DISCONNECT_MAX_DEVICE                                                                  |                    30              | disconnect devices due to bluetooth limitation |
 | STATE_SCAN_PENDING                                                                  |                    31                       | state where we have to look if scan is to be launched |
 
+<div></div>
+
 #### Delete a device from waiting list
 
 A call to ``deleteWaitingConnection()`` will delete device entry from waiting list
@@ -77,7 +81,7 @@ iotService.unlockConnections();
 
 #### Remove device from disconnection list
 
-When a device is disconnected, it is asynchronous and it takes time for the Android Bluetooth API to get Bluetooth disconnected signal. Furthermore, it can eventually timeout and never receive that signal. To ensure, no other task are performed during disconnection there is a disconnection list that contains all device for which a `disconnect()`. When disconnection is processed, the device is removed from this list.
+When a device is disconnected, it is asynchronous and it takes time for the Android Bluetooth API to get Bluetooth disconnected signal. Furthermore, it can eventually timeout and never receive that signal. To ensure, no other task are performed during disconnection there is a disconnection list that contains all device calling a `disconnect()`. When disconnection is processed, the device is removed from this list.
 
 There are some case where a device is disconnected and then reconnected. The device is not removed from disconnection list when it is connected since it can be wanted to connect and disconnect the device immediately. Thus, you have the api ``removeFromDisconnectionList(String deviceUid)`` which aims at removing a device from disconnection list to avoid this device to be disconnnected after it connected successfully.
 
