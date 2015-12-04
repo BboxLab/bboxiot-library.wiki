@@ -6,9 +6,9 @@ Be free to add any new pages or any improvements on existing pages.
 
 ## Summary
 
-* Functionnal description
+* Background
 
-* Getting started : Bindings
+* Binding & API access
 
 * API : Bluetooth state
 
