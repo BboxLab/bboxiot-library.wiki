@@ -26,7 +26,7 @@ Be free to add any new pages or any improvements on existing pages.
 
 This library is only working with BboxIoT service running, thus you need a Miami box with Android TV (5.1)
 
-![Bbox Miami](img/bbox-miami.jpg)
+![Bbox Miami](https://raw.githubusercontent.com/wiki/BboxLab/bboxiot-library/img/bbox-miami.jpg)
 
 You can check BboxIoT service is running with : <br/>`adb shell ps | fr.bouyguestelecom.tv.bboxiot.main`<br/>
 If nothing come up, please consult Community FAQ Wiki part. 
