@@ -100,6 +100,7 @@ You will notice that we use `EventBuilder` class to build registration JSON even
 
 Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will give you an interface you can cast to whichever Event you are interested in.
 
+<div></div>
 
 ### JSON Event details
 

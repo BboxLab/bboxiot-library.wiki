@@ -68,7 +68,9 @@ Association list features all associated device in local database.
 Retrieve association list with `String getAssociationList()` API giving a json string, you can parse with `Map<String, BtConnection> IotEvent.parseAssociationList(String request)` method :
 
 ```
-Map<String, BtConnection> associationList = IotEvent.parseAssociationList(bboxIotService.getBluetoothManager().getAssociationList());
+String associationListReq = bboxIotService.getBluetoothManager().getAssociationList();
+
+Map<String, BtConnection> associationList = IotEvent.parseAssociationList(associationListReq);
 
 ```
 
@@ -148,7 +150,9 @@ You can retrieve directly an element of association list by device uid with `Str
 Retrieve connection item with `String getConnection(String deviceUid)` API giving a json string, you can parse with `BtConnection IotEvent.parseConnectionItem(String request)` method :
 
 ```
-BtConnection connection = IotEvent.parseConnectionItem(bboxIotService.getBluetoothManager().getConnection("bt78A5045A9E78"));
+String connectionReq = bboxIotService.getBluetoothManager().getConnection("bt78A5045A9E78");
+
+BtConnection connection = IotEvent.parseConnectionItem(connectionReq);
 
 ```
 
