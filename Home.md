@@ -18,8 +18,6 @@ Be free to add any new pages or any improvements on existing pages.
 
 * API : Device control
 
-* API : Bluetooth workflow
-
 * Community FAQ 
 
 ## Requirements

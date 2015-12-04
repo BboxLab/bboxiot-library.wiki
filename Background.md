@@ -7,7 +7,6 @@
 * <b>connection</b> : establish a connection between host and device, to be able to control it and retrieve informations from it
 * <b>push</b> : a push call send a specific value to a device property (for instance, a push on "switch" type for property name "onoff" with "true" as value will set the device state to "true")
 * <b>pull</b> : a pull call asks the device to get the current value of a specific property
-* <b>monitor</b> : a monitor call is a listener registration for a client. When you register a monitor for a specific property, you will ne notified of all changes for this specific property.
 * <b>disassociation</b> : delete a device from the association list. Once this is done, you have to call "association" if you want to control the device again.
 
 ### Functionnal description
@@ -22,7 +21,7 @@ An association is a Bluetooth connection followed by a call to store device in l
 
 ![association](img/association.png)
 
-To be able to receive events, client must register to association listeners (cf Api Guide)
+To be able to receive events, client must subscribe to `CONNECTION` EventSubscription type
 
 ### Connection
 
@@ -30,11 +29,11 @@ You can only connect to devices you have already associated before (device in as
 
 ![connection](img/connection.png)
 
-Like association, client must register to association listeners in order to reeive connection events (cf Api Guide)
+Like association, client must subscribe to `CONNECTION` EventSubscription type in order to receive connection events
 
 ### Bluetooth connection object
 
-Association list is composed of `BluetoothConnection` object. When client register to association listener, a `BluetoothConnection` is given in each callback called :
+Association list is composed of `BtConnection` object. When client subscribe to connection subscription type, a `BtConnection` is given in each callback called :
 
 ![BtConnection](img/BtConnection.png)
 

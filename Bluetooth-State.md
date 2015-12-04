@@ -47,12 +47,12 @@ For instance, `false` is returned if you are trying to set the same bluetooth st
 
 ### Bluetooth state event
 
-If you want to catch incoming Bluetooth state change, you have to register to Bluetooth state event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
+If you want to catch incoming Bluetooth state change, you have to subscribe to Bluetooth state event with `String subscribe(String request, IBluetoothEventListener listener)`.<br/>
 Arguments are : 
 
 * `String request` 
 
-This is JSON string request featuring a set of `EventRegistration` element. `EventRegistration` is an enum which contains all registration types, a client can registrate to.<br/>
+This is JSON string request featuring a set of `EventSubscription` element. `EventSubscription` is an enum which contains all subscription types, a client can subscribe to.<br/>
 
 
 * `IBluetoothEventListener listener` 
@@ -68,12 +68,12 @@ import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.impl.BluetoothSta
 IBboxIotService service = .... ;
 ......
 
-Set<EventRegistration> registrationSet = new HashSet<>();
-registrationSet.add(EventRegistration.REGISTRATION_BLUETOOTH_STATE);
+Set<EventSubscription> subscriptionSet = new HashSet<>();
+subscriptionSet.add(EventSubscription.BLUETOOTH_STATE);
 
-String request = EventBuilder.buildRegistration(registrationSet).toJsonString();
+String request = EventBuilder.buildSubscription(subscriptionSet).toJsonString();
 
-bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEventListener.Stub() {
+bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
 
 	public void onEventReceived(int type, int topic, String event) {
 
@@ -96,7 +96,7 @@ bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEvent
 });
 ```
 
-You will notice that we use `EventBuilder` class to build registration JSON event which take a Set of `EventRegistration` as input parameter. You can add as much `EventRegistration` entries as you want if you want to register to other registration types.
+You will notice that we use `EventBuilder` class to build subscription JSON event which take a Set of `EventSubscription` as input parameter. You can add as much `EventSubscription` entries as you want if you want to subscribe to other subscription types.
 
 Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will give you an interface you can cast to whichever Event you are interested in.
 
@@ -135,38 +135,3 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 	}
 }
 ```
-
-<div></div>
-
-### Bluetooth state registration event
-
-* event details
-
-| key        |   value type   |       description           |
-|------------|-----------|--------------------|
-| topic      |  int  | event topic set to  5 (TOPIC_BLUETOOTH_STATE)   |
-| type       |   int     | event type set to  3 (EVENT_REGISTRATION)   |
-| event_id   |    string   | event unique identifier   |
-| data       |    object   | request data   |
-
-* event data details
-
-| key        |  value type    |    description         |
-|------------|-----------|---------------------|
-| data       |   array of int | an array of `EventRegistration` enum value  |
-
-* example
-
-```
-{
-	"topic": 5,
-	"type": 3,
-	"event_id": "eqrx91rzikifv6zucool",
-	"data": {
-		"data": [4]
-	}
-}
-```
-
-<i>`EventRegistration` value is 4 for REGISTRATION_BLUETOOTH_STATE</i>
-

@@ -163,12 +163,12 @@ bboxIotService.getBluetoothManager().clearScanningList();
 
 ## Bluetooth scan event
 
-If you want to catch incoming Bluetooth scan status change and new discovered device, you have to register to Bluetooth scan event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
+If you want to catch incoming Bluetooth scan status change and new discovered device, you have to subscribe to Bluetooth scan event with `String subscribe(String request, IBluetoothEventListener listener)`.<br/>
 Arguments are : 
 
 * `String request` 
 
-This is JSON string request featuring a set of `EventRegistration` element. `EventRegistration` is an enum which contains all registration types, a client can registrate to.<br/>
+This is JSON string request featuring a set of `EventSubscription` element. `EventSubscription` is an enum which contains all subscription types, a client can registrate to.<br/>
 
 
 * `IBluetoothEventListener listener` 
@@ -189,12 +189,12 @@ import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.impl.BluetoothSta
 IBboxIotService service = .... ;
 ......
 
-Set<EventRegistration> registrationSet = new HashSet<>();
-registrationSet.add(EventRegistration.REGISTRATION_SCANNING);
+Set<EventSubscription> subscriptionSet = new HashSet<>();
+subscriptionSet.add(EventSubscription.SCANNING);
 
-String request = EventBuilder.buildRegistration(registrationSet).toJsonString();
+String request = EventBuilder.buildSubscription(subscriptionSet).toJsonString();
 
-bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEventListener.Stub() {
+bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
 
 	public void onEventReceived(int type, int topic, String event) {
 
@@ -225,7 +225,7 @@ bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEvent
 
 ```
 
-You will notice that we use `EventBuilder` class to build registration JSON event which take a Set of `EventRegistration` as input parameter. You can add as much `EventRegistration` entries as you want if you want to register to other registration types.
+You will notice that we use `EventBuilder` class to build subscription JSON event which take a Set of `EventSubscription` as input parameter. You can add as much `EventSubscription` entries as you want if you want to subscribe to other subscription types.
 
 Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will give you an interface you can cast to whichever Event you are interested in.
 
@@ -250,7 +250,7 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 
 | key        |  value type    |    description         |
 |------------|-----------|---------------------|
-| type      |   int | scan registration type set to 2 (SCAN_EVENT_STATUS_CHANGE)   |
+| type      |   int | scan subscription type set to 2 (SCAN_EVENT_STATUS_CHANGE)   |
 | action      |   int | scan action (SCANNING_ACTION_START or SCANNING_ACTION_STOP)   |
 
 * example : scan start event
@@ -298,7 +298,7 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 
 | key        |  value type    |    description         |
 |------------|-----------|---------------------|
-| type      |   int | scan registration type set to 1 (SCAN_EVENT_NEW_DEVICE_DISCOVERED)   |
+| type      |   int | scan subscription type set to 1 (SCAN_EVENT_NEW_DEVICE_DISCOVERED)   |
 | items      |   object | bluetooth smart device json object   |
 
 * example

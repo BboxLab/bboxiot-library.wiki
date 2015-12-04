@@ -25,7 +25,7 @@ else {
 
 ```
 
-You have to register to event with topic `REGISTRATION_CONNECTION` to receive connection event and get a feedback about association request completion or failure.
+You have to subscribe to event with topic `CONNECTION` to receive connection event and get a feedback about association request completion or failure.
 
 ## Disassociate device
 
@@ -84,7 +84,7 @@ Map<String, BtConnection> associationList = IotEvent.parseAssociationList(associ
 
 You have to connect to a BLE device in order to be able to control its characterisitics (read / write data).
 
-Call `int connect(String deviceUuid,int attempt,boolean maxPriority)` API :
+Call `int connect(String deviceUuid)` API :
 
 ```
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.connection;
@@ -92,7 +92,7 @@ import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.connection;
 .....
 
 
-int status = bboxIotService.getBluetoothManager().connect("bt78A5045A9E78", 2 ,true);
+int status = bboxIotService.getBluetoothManager().connect("bt78A5045A9E78");
 
 ConnectionStatus connectionStatus = ConnectionStatus.getStatus(status);
 
@@ -174,12 +174,29 @@ else {
 
 ### Bluetooth association / connection event
 
-If you want to catch incoming Bluetooth connection change, you have to register to Bluetooth state event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
+#### Topic & Events
+
+subscription TOPIC : `EventSubscription.CONNECTION`
+
+You can catch following association/connection event with `fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.enums.ConnectionState` enum :
+
+| enum string |   enum value  |       description           |
+|------------|-----------|--------------------|
+| ASSOCIATION_COMPLETE      |  1  | a device has been associated   |
+| CONNECTED       |   2     | a device has been connected   |
+| DISCONNECTED   |    3   | a device has been disconnected    |
+| DEVICE_NOT_FOUND | 4    |      a device was not found on network  |
+| CONNECTION_ERROR |  5   | a device failed to connect  |
+| CONNECTION_IDLE |  6   | all connections are in idle state  |
+
+#### Event subscription
+
+If you want to catch incoming Bluetooth connection change, you have to register to Bluetooth state event with `String subscribe(String request, IBluetoothEventListener listener)`.<br/>
 Arguments are : 
 
 * `String request` 
 
-This is JSON string request featuring a set of `EventRegistration` element. `EventRegistration` is an enum which contains all registration types, a client can registrate to.<br/>
+This is JSON string request featuring a set of `EventSubscription` element. `EventSubscription` is an enum which contains all subscription types, a client can registrate to.<br/>
 
 
 * `IBluetoothEventListener listener` 
@@ -195,12 +212,12 @@ import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.impl.BluetoothSta
 IBboxIotService service = .... ;
 ......
 
-Set<EventRegistration> registrationSet = new HashSet<>();
-registrationSet.add(EventRegistration.REGISTRATION_CONNECTION);
+Set<EventSubscription> subscriptionSet = new HashSet<>();
+subscriptionSet.add(EventSubscription.CONNECTION);
 
-String request = EventBuilder.buildRegistration(registrationSet).toJsonString();
+String request = EventBuilder.buildSubscription(subscriptionSet).toJsonString();
 
-bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEventListener.Stub() {
+bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
 
 	public void onEventReceived(int type, int topic, String event) {
 
@@ -208,14 +225,32 @@ bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEvent
 
 		if (genericEvent != null) {
 
-			if (genericEvent instanceof BluetoothStateEvent) {
+			if (genericEvent instanceof AssociationEvent) {
 
-				BluetoothStateEvent btEvent = (BluetoothStateEvent) genericEvent;
+				AssociationEvent btEvent = (AssociationEvent) genericEvent;
 
-				if (btEvent.getBluetoothState()) {
-					// bluetooth state has been set to ON
-				} else {
-					// bluetooth state has been set to OFF
+				BtConnection connection = btEvent.getConnection();
+
+				switch (btEvent.getState()) {
+
+					case ASSOCIATION_COMPLETE: {
+						break;
+					}
+					case CONNECTED: {
+						break;
+					}
+					case DISCONNECTED: {
+						break;
+					}
+					case DEVICE_NOT_FOUND: {
+						break;
+					}
+					case CONNECTION_ERROR: {
+						break;
+					}
+					case CONNECTION_IDLE: {
+						beak;
+					}
 				}
 			}
 		}
@@ -223,6 +258,42 @@ bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEvent
 });
 ```
 
-You will notice that we use `EventBuilder` class to build registration JSON event which take a Set of `EventRegistration` as input parameter. You can add as much `EventRegistration` entries as you want if you want to register to other registration types.
+You will notice that we use `EventBuilder` class to build subscription JSON event which take a Set of `EventSubscription` as input parameter. You can add as much `EventSubscription` entries as you want if you want to subscribe to other subscription types.
 
 Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will give you an interface you can cast to whichever Event you are interested in.
+
+#### Event object : `AssociationEvent`
+
+| method |   type  |       description           |
+|------------|-----------|--------------------|
+| getConnection()      |  BtConnection  | Bluetooth connection object which triggered the event  |
+| getState()       |  ConnectionState | connection state received   |
+
+### Delete a device from waiting list
+
+When you want to connect to a lot of device, all connections will be processed one after another. This queue is controlled inside BboxIoT. Furthermore, when a client wants to connect devices when there is already a device connecting, they will be added in a "waiting list" (FIFO). The process will go on until this list is empty. Thus, if you dont want these devices to connect anymore, you can remove them from the waiting list with `deleteWaitingConnection()` API.
+This API will clear the waiting list :
+
+```
+iotService.deleteWaitingConnections();
+```
+
+<i>Note : you know if connection has been added to waiting list reading return parameter of `ConnectionStatus connect(String deivceUid)` API</i>
+
+### Keep a device connected
+
+In Android implementation, you cant connect more than 7 devices simultaneously. Thus, BboxIoT will disconnect a device when the maximum number is reached to be able to control as much device as possible simultaneouly.
+
+To prevent a device from being disconnected, you can use `keepConnected(String deviceUid)` API to make sure this device will remain connected.
+
+A call to ``keepConnected(String deviceUid)`` will prevent the device from being disconnected : 
+
+```
+iotService.keepConnected("bt78A50459F7B9");
+```
+
+To authorize disconnection for this device : 
+
+```
+iotService.keepConnected(null);
+```
