@@ -43,6 +43,8 @@ else {
 
 ```
 
+<div></div>
+
 ## Disassociate all devices
 
 `boolean disassociateAll()` will clear all devices in association list
@@ -73,6 +75,8 @@ Map<String, BtConnection> associationList = IotEvent.parseAssociationList(bboxIo
 `Map<String, BtConnection>` features bluetooth device uid in key and `BtConnection` for the value
 
 <i>Note : a BLE device cant show up in both scanning list and association list. Once a device is associated, it wont show up in scanning list until it is disassociated</i>
+
+<div></div>
 
 ## Connect
 
@@ -118,6 +122,8 @@ switch (connectionStatus){
 |   CONNECTION_SUCCESS  |    0           |    connection is successfully initiated                   |
 |   CONNECTION_FAILURE  |    1           |    connection has failed                   |
 |   CONNECTION_WAITING  |    2           |    connection for this device is added to waiting list                   |
+
+<div></div>
 
 ## Disconnect
 

@@ -17,7 +17,7 @@ Start / Stop scanning with `boolean setScanStatus(String request)`
 
 Scan ending when `period` is reached (default value for `period` is 10 seconds)
 
-![scan continuous](scan_continuous.png)
+![scan continuous](img/scan_continuous.png)
 
 * Json input parameters
 
@@ -42,11 +42,13 @@ String request = EventBuilder.buildContinuousScan(10).toJsonString();
 boolean status = bboxIotService.getBluetoothManager().setScanStatus(request);
 ```
 
+<div></div>
+
 ### Periodic scan
 
 Scan is configured with a given period and a given duty cycle
 
-![scan periodic](scan_periodic.png)
+![scan periodic](img/scan_periodic.png)
 
 * Json input parameters
 
@@ -72,11 +74,13 @@ String request = EventBuilder.buildPeriodicScan(10 , 50).toJsonString();
 boolean status = bboxIotService.getBluetoothManager().setScanStatus(request);
 ```
 
+<div></div>
+
 ### Permanent scan
 
 Scan is infinite (scan will continue until `ScanningAction.SCANNING_ACTION_STOP` API has been sent)
 
-![scan permanent](scan_permanent.png)
+![scan permanent](img/scan_permanent.png)
 
 * Json input parameters
 
@@ -115,6 +119,8 @@ String request = EventBuilder.buildStopScan().toJsonString();
 
 boolean status = bboxIotService.getBluetoothManager().setScanStatus(request);
 ```
+
+<div></div>
 
 ## Get scan status
 
@@ -168,6 +174,7 @@ This is JSON string request featuring a set of `EventRegistration` element. `Eve
 
 This is a listener whose callback will be called on each event pushed by BboxIoT service
 
+<div></div>
 
 * example for subscription to Bluetooth scan event ( scan status + device discovery) :
 
@@ -176,11 +183,9 @@ import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.IBluetoothEventListener;
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.IGenericEvent;
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.impl.BluetoothStateEvent;
-
 ......
 
 IBboxIotService service = .... ;
-
 ......
 
 Set<EventRegistration> registrationSet = new HashSet<>();
@@ -212,11 +217,9 @@ bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEvent
 
 				//this is the new device discovered
 				BluetoothSmartDevice = btEvent.getItem();
-
 			}
 		}
 	}
-
 });
 
 ```
@@ -225,6 +228,7 @@ You will notice that we use `EventBuilder` class to build registration JSON even
 
 Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will give you an interface you can cast to whichever Event you are interested in.
 
+<div></div>
 
 ### JSON Event / Request details
 
@@ -275,6 +279,8 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 	}
 }
 ```
+
+<div></div>
 
 #### New device discovered event
 

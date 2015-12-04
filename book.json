@@ -1,0 +1,36 @@
+{
+    "author":"Bertrand Martel",
+    "styles": {
+        "website": "styles/website.css",
+        "ebook": "styles/ebook.css",
+        "pdf": "styles/pdf.css",
+        "mobi": "styles/mobi.css",
+        "epub": "styles/epub.css"
+    },
+    "links": {
+        "sidebar": {
+            "Custom link name": ""
+        },
+        "sharing": {
+            "google": null,
+            "facebook": null,
+            "twitter": null,
+            "weibo": null,
+            "all": null
+        }
+    },
+    "pdf" : {
+        "pageNumbers": true,
+        "toc": true,
+        "headerTemplate": null,
+        "footerTemplate": "_PAGENUM_ - _AUTHOR_ - MIT Copyright (c) 2015 InnovationLab BboxLab",
+        "fontFamily": "sans",
+        "paperSize": "a4",
+         "margin": {
+            "right": 62,
+            "left": 62,
+            "top": 36,
+            "bottom": 36
+        }
+    }
+}

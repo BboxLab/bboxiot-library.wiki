@@ -43,6 +43,8 @@ if (status) {
 This method return a boolean value set to `true` if request has been set succssfully or `false` if request failed.
 For instance, `false` is returned if you are trying to set the same bluetooth state as the current state.
 
+<div></div>
+
 ### Bluetooth state event
 
 If you want to catch incoming Bluetooth state change, you have to register to Bluetooth state event with `String registerEvents(String request, IBluetoothEventListener listener)`.<br/>
@@ -57,17 +59,13 @@ This is JSON string request featuring a set of `EventRegistration` element. `Eve
 
 This is a listener whose callback will be called on each event pushed by BboxIoT service
 
-
 ```
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.IBluetoothEventListener;
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.IGenericEvent;
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.impl.BluetoothStateEvent;
-
 ......
-
 IBboxIotService service = .... ;
-
 ......
 
 Set<EventRegistration> registrationSet = new HashSet<>();
@@ -95,9 +93,7 @@ bboxIotService.getBluetoothManager().registerEvents(request, new IBluetoothEvent
 			}
 		}
 	}
-
 });
-
 ```
 
 You will notice that we use `EventBuilder` class to build registration JSON event which take a Set of `EventRegistration` as input parameter. You can add as much `EventRegistration` entries as you want if you want to register to other registration types.
@@ -109,7 +105,7 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 
 * topic used is 5 (TOPIC_BLUETOOTH_STATE)
 
-#### Incoming Bluetooth state event
+### Incoming Bluetooth state event
 
 * event details
 
@@ -138,6 +134,8 @@ Event is parsed with `IGenericEvent IotEvent.parse(String event)` which will giv
 	}
 }
 ```
+
+<div></div>
 
 ### Bluetooth state registration event
 
