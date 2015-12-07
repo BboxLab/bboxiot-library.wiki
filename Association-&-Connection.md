@@ -172,6 +172,37 @@ else {
 
 ```
 
+## Add a device to association list
+
+If you want to add advertizing device without going through the scanning and association phase, it is possible to add a static device to association list.
+Note that, this will not work on device NOT in advertizing mode.
+This is the way to go if you want to associate a button from which you know the device address / device uid / manufacturer name / product name :
+
+```
+GenericDevice genericDevice = new GenericDevice();
+
+BluetoothSmartDevice device = new BluetoothSmartDevice("01:02:03:04:05:06", 
+	"bt010203040506",
+	new ArrayList<>(), 
+	new byte[]{}, 
+	0, 
+	genericDevice, 
+	ConnectionMode.MODE_ADVERTIZING);
+
+String request = EventBuilder.buildAddDeviceEvent(device).toJsonString();
+
+boolean status = addDeviceToAssociationList(request)
+
+if (status) {
+	// device has successfully been added to association list
+}
+else {
+	// device association failure (maybe something is wrong in your BluetoothSmartDevice object)
+}
+
+```
+Note that an `ASSOCIATION_COMPLETE` event will be sent if device is successfully associated
+
 ### Bluetooth association / connection event
 
 #### Topic & Events
@@ -217,7 +248,7 @@ subscriptionSet.add(EventSubscription.CONNECTION);
 
 String request = EventBuilder.buildSubscription(subscriptionSet).toJsonString();
 
-bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
+String listenerId = bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
 
 	public void onEventReceived(int type, int topic, String event) {
 

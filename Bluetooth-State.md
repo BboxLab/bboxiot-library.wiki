@@ -73,7 +73,7 @@ subscriptionSet.add(EventSubscription.BLUETOOTH_STATE);
 
 String request = EventBuilder.buildSubscription(subscriptionSet).toJsonString();
 
-bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
+String listenerId = bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
 
 	public void onEventReceived(int type, int topic, String event) {
 
