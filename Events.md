@@ -20,7 +20,7 @@ You can subscribe to a Set of EventSubscription with `String subscribe(String re
 
 This is JSON string request featuring a set of `EventSubscription` element. `EventSubscription` is an enum which contains all subscription types, a client can registrate to.<br/>
 
-* `IBluetoothEventListener listener` 
+* `IEventListener listener` 
 
 This is a listener whose callback will be called on each event pushed by BboxIoT service
 
@@ -52,7 +52,7 @@ subscriptionSet.add(EventSubscription.SCANNING);
 
 String request = EventBuilder.buildSubscription(subscriptionSet).toJsonString();
 
-String listenerId = bboxIotService.getBluetoothManager().subscribe(request, new IBluetoothEventListener.Stub() {
+String listenerId = bboxIotService.getBluetoothManager().subscribe(request, new IEventListener.Stub() {
 
 	public void onEventReceived(int type, int topic, String event) {
 
