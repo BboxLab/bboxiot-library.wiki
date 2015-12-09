@@ -4,11 +4,11 @@ If you have any questions / issues about BboxIoT, you have access to BboxLab for
 
 <u>BboxLab developper portal IoT section</u>: https://dev.bouyguestelecom.fr/forum/viewforum.php?f=45
 
-BboxLab developper portal Download section : https://dev.bouyguestelecom.fr/forum/viewtopic.php?f=36&t=71
+<u>BboxLab developper portal Download section</u>#  : https://dev.bouyguestelecom.fr/forum/viewtopic.php?f=36&t=71
 
 ## Frequently Asked Questions (FAQ)
 
-### I have a Bbox Miami with Android 4.2, can I use BboxIoT API ?
+### I have a Bbox Miami with Android 4.2, Can I use BboxIoT API ?
 
 Unfortunately, BboxIoT service is not present on Bbox Miami Android J 4.2. BboxIoT service is only available on Bbox Miami Android L
 
