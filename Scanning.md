@@ -32,7 +32,7 @@ Scan ending when `period` is reached (default value for `period` is 10 seconds)
 Use `EventBuilder` class to build scan request : 
 
 ```
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
+import fr.bouyguestelecom.tv.bboxiot.events.EventBuilder;
 
 ......
 
@@ -64,7 +64,7 @@ Scan is configured with a given period and a given duty cycle
 Use `EventBuilder` class to build scan request : 
 
 ```
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
+import fr.bouyguestelecom.tv.bboxiot.events.EventBuilder;
 
 ......
 
@@ -94,7 +94,7 @@ Scan is infinite (scan will continue until `ScanningAction.SCANNING_ACTION_STOP`
 Use `EventBuilder` class to build scan request : 
 
 ```
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
+import fr.bouyguestelecom.tv.bboxiot.events.EventBuilder;
 
 ......
 
@@ -111,7 +111,7 @@ To stop scanning, call `boolean setScanStatus(String request)` with `ScanningAct
 You can build this request with `EventBuilder.buildStopScan()` method :
 
 ```
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
+import fr.bouyguestelecom.tv.bboxiot.events.EventBuilder;
 
 ......
 
@@ -181,9 +181,9 @@ This is a listener whose callback will be called on each event pushed by BboxIoT
 
 ```
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.IBluetoothEventListener;
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.IGenericEvent;
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.impl.BluetoothStateEvent;
+import fr.bouyguestelecom.tv.bboxiot.events.EventBuilder;
+import fr.bouyguestelecom.tv.bboxiot.events.IGenericEvent;
+import fr.bouyguestelecom.tv.bboxiot.events.impl.BluetoothStateEvent;
 ......
 
 IBboxIotService service = .... ;
