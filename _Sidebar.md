@@ -5,5 +5,5 @@
 * [[Events]]
 * [[Scanning]]
 * [[Association & Connection]]
-* [[Properties]]
+* [[Smart Properties]]
 * [[Bluetooth state]]
