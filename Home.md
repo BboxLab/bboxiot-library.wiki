@@ -10,13 +10,17 @@ Be free to add any new pages or any improvements on existing pages.
 
 * Binding & API access
 
-* API : Bluetooth state
+* Datamodel
+
+* Events
 
 * API : Scanning
 
 * API : Association & Connection
 
-* API : Device control
+* API : Properties
+
+* API : Bluetooth state
 
 * Community FAQ 
 
