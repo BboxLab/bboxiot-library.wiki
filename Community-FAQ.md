@@ -18,3 +18,7 @@ Please contact an administrator on BboxLab forum https://dev.bouyguestelecom.fr/
 * Where can I found documentation about BboxIoT REST API ?
 
 You can found documentation about BboxIoT REST api on https://dev.bouyguestelecom.fr/doc/#!SDK_iot.md
+
+* What devices are supported ?
+
+Please check supported device list at https://github.com/BboxLab/bboxiot-library
