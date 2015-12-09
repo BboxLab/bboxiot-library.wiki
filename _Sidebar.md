@@ -7,3 +7,4 @@
 * [[Association & Connection]]
 * [[Smart Properties]]
 * [[Bluetooth state]]
+* [[Community FAQ]]
