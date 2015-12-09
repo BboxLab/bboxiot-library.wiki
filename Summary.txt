@@ -8,4 +8,5 @@ This is the summary of my book.
 * [API : Scanning](Scanning.md)
 * [API : Association & Connection](Association-&-Connection.md)
 * [API : Bluetooth state](Bluetooth-State.md)
+* [API : Device control via properties](Properties.md)
 * [Community FAQ](Community-FAQ.md)
