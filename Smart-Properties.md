@@ -114,8 +114,8 @@ This is a listener whose callback will be called on each event pushed by BboxIoT
 
 ```
 import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.IBluetoothEventListener;
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.EventBuilder;
-import fr.bouyguestelecom.tv.bboxiot.protocol.bluetooth.events.IGenericEvent;
+import fr.bouyguestelecom.tv.bboxiot.events.EventBuilder;
+import fr.bouyguestelecom.tv.bboxiot.events.IGenericEvent;
 ......
 
 IBboxIotService service = .... ;
