@@ -12,7 +12,7 @@ BboxIoT service can dispatch various type of events :
 
 ## Event : Subscription
 
-You can subscribe to a Set of EventSubscription with `String subscribe(String request, IBluetoothEventListener listener)`.<br/>
+You can subscribe to a Set of EventSubscription with `String subscribe(String request, IEventListener listener)`.<br/>
 
 ### Arguments
 
