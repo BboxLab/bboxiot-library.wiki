@@ -6,5 +6,6 @@
 * [[Scanning]]
 * [[Association & Connection]]
 * [[Smart Properties]]
+* [[Smart Property Datamodel]]
 * [[Bluetooth state]]
 * [[Community FAQ]]
