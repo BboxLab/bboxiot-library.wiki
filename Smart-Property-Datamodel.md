@@ -34,8 +34,8 @@ Features a power metering device functionnality
 
 |   Function         |    Property  |  type      | unit |  description      |
 |----------------------|------------------|------------------------|------------------------|-----------------------|
-|   Functions.SMART_METER             |    Properties.CURRENT (2)                 |  PropertyTypes.FLOAT (3)              | Unit.AMPERE (4)  | value of current 
-|   Functions.SMART_METER             |    Properties.TENSION (3)                 |  PropertyTypes.FLOAT (3)             | Unit.VOLTAGE (3)  | value of voltage 
+|   Functions.SMART_METER (2)             |    Properties.CURRENT (2)                 |  PropertyTypes.FLOAT (3)              | Unit.AMPERE (4)  | value of current 
+|   Functions.SMART_METER (2)            |    Properties.TENSION (3)                 |  PropertyTypes.FLOAT (3)             | Unit.VOLTAGE (3)  | value of voltage 
 |   Functions.SMART_METER (2)             |    Properties.POWER_FACTOR (4)                 |  PropertyTypes.NONE (0)              | Unit.AMPERE (4)  | value of power factor 
 |   Functions.SMART_METER (2)             |    Properties.ACTIVE_POWER (5)                 |  PropertyTypes.FLOAT (3)              | Unit.WATT (6)  | value of active power 
 |   Functions.SMART_METER (2)             |    Properties.REACTIVE_POWER (6)                 |  PropertyTypes.FLOAT (3)              | Unit.NONE (0)  | value of reactive power
